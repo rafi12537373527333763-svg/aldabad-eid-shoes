@@ -95,24 +95,24 @@
       color: var(--brand);
     }
 
-    /* Hero with uploaded Eid banner image */
+    /* Hero */
     .hero {
       margin-top: 14px;
       border-radius: 22px;
       overflow: hidden;
-      min-height: 410px;
+      min-height: 390px;
       display: flex;
       align-items: center;
       color: #ffffff;
       box-shadow: var(--shadow);
       background:
-        linear-gradient(95deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.62) 55%, rgba(15, 23, 42, 0.35) 100%),
+        linear-gradient(95deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.64) 58%, rgba(15, 23, 42, 0.35) 100%),
         url("hero-eid.jpg") center 22% / cover no-repeat;
     }
 
     .hero-content {
       max-width: 600px;
-      padding: 36px 28px;
+      padding: 34px 26px;
     }
 
     .badge {
@@ -127,14 +127,14 @@
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
       line-height: 1.18;
       margin-bottom: 14px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
     .hero p {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: #f1f5f9;
       margin-bottom: 22px;
     }
@@ -180,26 +180,26 @@
 
     /* Categories */
     .section {
-      padding: 40px 0 12px;
+      padding: 36px 0 14px;
     }
 
     .section-head {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .section-head h2 {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       margin-bottom: 4px;
     }
 
     .section-head p {
       color: var(--muted);
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
     }
 
@@ -220,16 +220,38 @@
 
     .card-thumb {
       height: 170px;
-      background:
-        linear-gradient(180deg, rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.68)),
-        url("hero-eid.jpg") center 88% / cover no-repeat;
       display: flex;
       align-items: flex-end;
       padding: 12px;
+      background-repeat: no-repeat;
+    }
+
+    .thumb-sandal {
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.72)),
+        url("hero-eid.jpg") 55% 96% / 220% auto no-repeat;
+    }
+
+    .thumb-loafer {
+      background:
+        linear-gradient(180deg, rgba(120, 53, 15, 0.14), rgba(15, 23, 42, 0.74)),
+        url("hero-eid.jpg") 88% 95% / 230% auto no-repeat;
+    }
+
+    .thumb-sneaker {
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0.74)),
+        url("hero-eid.jpg") 28% 96% / 220% auto no-repeat;
+    }
+
+    .thumb-formal {
+      background:
+        linear-gradient(180deg, rgba(30, 41, 59, 0.24), rgba(15, 23, 42, 0.78)),
+        url("hero-eid.jpg") 72% 84% / 240% auto no-repeat;
     }
 
     .card-tag {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.86);
       color: #ffffff;
       font-size: 0.85rem;
       font-weight: 600;
@@ -339,7 +361,7 @@
 
       <div class="grid">
         <a class="card" href="products.html?cat=sandal">
-          <div class="card-thumb"><span class="card-tag">ঈদ ট্রেন্ড</span></div>
+          <div class="card-thumb thumb-sandal"><span class="card-tag">ঈদ ট্রেন্ড</span></div>
           <div class="card-body">
             <h3>লেদার স্যান্ডেল ও স্লিপার</h3>
             <p>পাঞ্জাবির সাথে মানানসই আরামদায়ক ডিজাইন।</p>
@@ -347,7 +369,7 @@
         </a>
 
         <a class="card" href="products.html?cat=loafer">
-          <div class="card-thumb"><span class="card-tag">বেস্টসেলার</span></div>
+          <div class="card-thumb thumb-loafer"><span class="card-tag">বেস্টসেলার</span></div>
           <div class="card-body">
             <h3>লোফার</h3>
             <p>ক্যাজুয়াল ও দাওয়াতের জন্য স্মার্ট কালেকশন।</p>
@@ -355,7 +377,7 @@
         </a>
 
         <a class="card" href="products.html?cat=sneaker">
-          <div class="card-thumb"><span class="card-tag">নতুন</span></div>
+          <div class="card-thumb thumb-sneaker"><span class="card-tag">নতুন</span></div>
           <div class="card-body">
             <h3>স্নিকার্স</h3>
             <p>দৈনন্দিন ব্যবহারের হালকা ও স্টাইলিশ জুতা।</p>
@@ -363,7 +385,7 @@
         </a>
 
         <a class="card" href="products.html?cat=formal">
-          <div class="card-thumb"><span class="card-tag">প্রিমিয়াম</span></div>
+          <div class="card-thumb thumb-formal"><span class="card-tag">প্রিমিয়াম</span></div>
           <div class="card-body">
             <h3>ফর্মাল জুতা</h3>
             <p>অফিস ও বিশেষ অনুষ্ঠানের ক্লাসিক লুক।</p>
