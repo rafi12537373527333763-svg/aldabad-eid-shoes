@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>জুতার কালেকশন | ঈদ ফুটওয়্যার</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --primary: #111827; --accent: #ea580c; --wa: #25d366; --text: #1f2937; --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 82px; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 40; }
+    .nav { max-width: 1120px; margin: auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 800; color: var(--primary); text-decoration: none; font-size: 18px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent); }
+
+    .container { max-width: 1120px; margin: auto; padding: 34px 20px; }
+    .head h1 { color: var(--primary); font-size: 28px; }
+    .head p { color: var(--muted); margin-bottom: 18px; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filter-btn { border: 1px solid #cbd5e1; background: #fff; color: var(--primary); padding: 8px 15px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; cursor: pointer; position: relative; }
+    .discount { position: absolute; top: 10px; left: 10px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .card img { width: 100%; height: 190px; object-fit: cover; background: #e2e8f0; }
+    .card-body { padding: 16px; display: grid; gap: 6px; flex: 1; }
+    .cat-tag { font-size: 12px; color: var(--accent); font-weight: 700; }
+    .card-body h3 { font-size: 18px; color: var(--primary); }
+    .price { font-size: 17px; font-weight: 800; color: var(--primary); }
+    .price del { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+    .btn-view { margin-top: auto; background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 100; padding: 18px; overflow-y: auto; }
+    .modal-backdrop.open { display: flex; align-items: center; justify-content: center; }
+    .modal { background: #fff; max-width: 620px; width: 100%; border-radius: 16px; overflow: hidden; }
+    .modal img { width: 100%; height: 260px; object-fit: cover; }
+    .modal-body { padding: 22px; display: grid; gap: 12px; }
+    .modal-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    .close-btn { border: none; background: #f1f5f9; width: 34px; height: 34px; border-radius: 8px; font-size: 20px; cursor: pointer; }
+    .sizes { display: flex; gap: 8px; flex-wrap: wrap; }
+    .size-btn { border: 1px solid #cbd5e1; background: #fff; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .size-btn.active { border-color: var(--accent); background: #fff7ed; color: var(--accent); }
+    .specs { background: #f8fafc; padding: 12px 14px; border-radius: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; font-size: 14px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .btn-wa { flex: 1; min-width: 210px; background: var(--wa); color: #052e16; text-decoration: none; padding: 12px 16px; border-radius: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-copy { background: #e2e8f0; color: var(--primary); border: none; padding: 12px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+
+    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 24px 20px; font-size: 14px; margin-top: 44px; }
+
+    .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #cbd5e1; padding: 10px 16px; display: flex; gap: 10px; justify-content: center; z-index: 60; }
+    .bottom-bar a { flex: 1; max-width: 280px; text-align: center; text-decoration: none; padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .call-btn { background: var(--primary); color: #fff; }
+    .wa-btn { background: var(--wa); color: #052e16; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">RAF<span>SHOES</span> ঈদ কালেকশন</a>
+      <nav class="nav-links">
+        <a href="index.html">হোম</a>
+        <a class="active" href="products.html">জুতা</a>
+        <a href="services.html">সেবা</a>
+        <a href="contact.html">যোগাযোগ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="head">
+      <h1 id="pageTitle">সব ঈদ জুতা</h1>
+      <p id="pageSub">জুতার ওপর ক্লিক করে সাইজ, ম্যাটেরিয়াল ও বিস্তারিত তথ্য দেখুন।</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn" data-cat="all" onclick="setCategory('all', true)">সব</button>
+      <button class="filter-btn" data-cat="loafers" onclick="setCategory('loafers', true)">লোফার</button>
+      <button class="filter-btn" data-cat="sneakers" onclick="setCategory('sneakers', true)">স্নিকার্স</button>
+      <button class="filter-btn" data-cat="formal" onclick="setCategory('formal', true)">ফর্মাল শু</button>
+      <button class="filter-btn" data-cat="sandals" onclick="setCategory('sandals', true)">স্যান্ডেল</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeOnBackdrop(event)">
+    <div class="modal">
+      <img id="mImg" src="" alt="" />
+      <div class="modal-body">
+        <div class="modal-top">
+          <div>
+            <div id="mCat" class="cat-tag"></div>
+            <h2 id="mName" style="color: var(--primary);"></h2>
+            <div id="mPrice" class="price"></div>
+          </div>
+          <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <p id="mDesc"></p>
+        <div>
+          <strong style="font-size: 14px;">সাইজ নির্বাচন করুন:</strong>
+          <div id="mSizes" class="sizes" style="margin-top: 6px;"></div>
+        </div>
+        <div class="specs">
+          <div><strong>কালার:</strong> <span id="mColor"></span></div>
+          <div><strong>ম্যাটেরিয়াল:</strong> <span id="mMaterial"></span></div>
+          <div><strong>সোল:</strong> <span id="mSole"></span></div>
+          <div><strong>স্টক:</strong> <span id="mStock"></span></div>
+        </div>
+        <div class="actions">
+          <a id="mWa" class="btn-wa" href="#" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp-এ অর্ডার করুন
+          </a>
+          <button class="btn-copy" onclick="copyImg()">ছবির লিংক কপি</button>
+        </div>
+        <div id="copyStatus" style="font-size: 13px; color: var(--accent); font-weight: 600;"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>&copy; RAFSHOES ঈদ ফুটওয়্যার কালেকশন, চট্টগ্রাম।</footer>
+
+  <div class="bottom-bar">
+    <a class="call-btn" href="tel:+8801804443585"><i class="fa-solid fa-phone"></i> কল করুন</a>
+    <a class="wa-btn" href="https://wa.me/8801804443585" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+
+  <script>
+    const WA_NUMBER = "8801804443585";
+    const catInfo = {
+      all: { title: "সব ঈদ জুতা", sub: "সব ক্যাটাগরির জুতার কালেকশন ও অফার।" },
+      loafers: { title: "লোফার কালেকশন", sub: "পাঞ্জাবি ও ঈদের সাজের জন্য প্রিমিয়াম লোফার।" },
+      sneakers: { title: "স্নিকার্স কালেকশন", sub: "আরামদায়ক ক্যাজুয়াল ও স্টাইলিশ স্নিকার্স।" },
+      formal: { title: "ফর্মাল শু কালেকশন", sub: "দাওয়াত ও অফিসের জন্য ক্লাসিক লেদার শু।" },
+      sandals: { title: "স্যান্ডেল ও স্লিপার", sub: "হালকা ও টেকসই ঈদ স্যান্ডেল।" }
+    };
+
+    const shoes = [
+      {
+        id: "loafer-01", cat: "loafers", catLabel: "লোফার", name: "রয়্যাল ট্যাসেল লোফার",
+        price: "৳২,২৫০", oldPrice: "৳২,৬৫০", discount: "১৫% ছাড়", color: "ট্যান ব্রাউন",
+        material: "সিনথেটিক লেদার", sole: "নন-স্লিপ রাবার", stock: "ইন-স্টক",
+        sizes: ["৩৯", "৪০", "৪১", "৪২", "৪৩", "৪৪"],
+        desc: "ঈদের পাঞ্জাবির সাথে দারুণ মানানসই কুশন ইনসোলসহ প্রিমিয়াম লোফার।",
+        img: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "loafer-02", cat: "loafers", catLabel: "লোফার", name: "স্লিপ-অন ড্রেস লোফার",
+        price: "৳২,১০০", oldPrice: "৳২,৪৫০", discount: "ঈদ অফার", color: "ডার্ক ব্রাউন",
+        material: "মাইক্রোফাইবার লেদার", sole: "ফ্লেক্সিবল রাবার", stock: "ইন-স্টক",
+        sizes: ["৩৯", "৪০", "৪১", "৪২", "৪৩"],
+        desc: "হালকা ও আরামদায়ক স্লিপ-অন লোফার, সারাদিনের ব্যবহারের জন্য উপযোগী।",
+        img: "https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "sneaker-01", cat: "sneakers", catLabel: "স্নিকার্স", name: "আরবান ঈদ স্নিকার্স",
+        price: "৳২,৪৯০", oldPrice: "৳২,৯০০", discount: "৳৪১০ ছাড়", color: "রেড / হোয়াইট",
+        material: "মেশ ও মাইক্রোফাইবার", sole: "এয়ার কুশন EVA", stock: "ইন-স্টক",
+        sizes: ["৪০", "৪১", "৪২", "৪৩", "৪৪"],
+        desc: "দীর্ঘক্ষণ হাঁটার জন্য আরামদায়ক ও আধুনিক ডিজাইনের স্নিকার্স।",
+        img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "formal-01", cat: "formal", catLabel: "ফর্মাল শু", name: "ক্লাসিক ডার্বি ফর্মাল শু",
+        price: "৳২,৭৫০", oldPrice: "৳৩,২০০", discount: "হট ডিল", color: "জেট ব্ল্যাক",
+        material: "প্রিমিয়াম ফিনিশ লেদার", sole: "ডুয়াল ডেনসিটি", stock: "লিমিটেড স্টক",
+        sizes: ["৪০", "৪১", "৪২", "৪৩", "৪৪"],
+        desc: "ঈদের অনুষ্ঠান, মিটিং ও ফর্মাল পোশাকের জন্য মজবুত স্টিচড ফর্মাল শু।",
+        img: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "sandal-01", cat: "sandals", catLabel: "স্যান্ডেল", name: "কমফোর্ট স্ট্র্যাপ স্যান্ডেল",
+        price: "৳১,১৫০", oldPrice: "৳১,৩৫০", discount: "ছাড়", color: "ডার্ক চকলেট",
+        material: "সফট লেদার স্ট্র্যাপ", sole: "ফ্লেক্সিবল গ্রিপ", stock: "ইন-স্টক",
+        sizes: ["৩৯", "৪০", "৪১", "৪২", "৪৩"],
+        desc: "দৈনন্দিন ব্যবহার ও ঈদের ভ্রমণের জন্য হালকা ও টেকসই স্যান্ডেল।",
+        img: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    let activeShoe = null;
+    let selectedSize = "";
+
+    function setCategory(cat, updateUrl) {
+      const valid = catInfo[cat] ? cat : "all";
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === valid));
+      document.getElementById("pageTitle").textContent = catInfo[valid].title;
+      document.getElementById("pageSub").textContent = catInfo[valid].sub;
+
+      const list = valid === "all" ? shoes : shoes.filter(s => s.cat === valid);
+      document.getElementById("grid").innerHTML = list.map(s => `
+        <article class="card" onclick="openModal('${s.id}')">
+          <span class="discount">${s.discount}</span>
+          <img src="${s.img}" alt="${s.name}" />
+          <div class="card-body">
+            <span class="cat-tag">${s.catLabel}</span>
+            <h3>${s.name}</h3>
+            <div class="price">${s.price} <del>${s.oldPrice}</del></div>
+            <button type="button" class="btn-view">বিস্তারিত ও অর্ডার</button>
+          </div>
+        </article>
+      `).join("");
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (valid === "all") url.searchParams.delete("cat");
+        else url.searchParams.set("cat", valid);
+        window.history.replaceState({}, "", url);
+      }
+    }
+
+    function openModal(id) {
+      const s = shoes.find(item => item.id === id);
+      if (!s) return;
+      activeShoe = s;
+      selectedSize = s.sizes[0] || "";
+
+      document.getElementById("mImg").src = s.img;
+      document.getElementById("mImg").alt = s.name;
+      document.getElementById("mCat").textContent = s.catLabel;
+      document.getElementById("mName").textContent = s.name;
+      document.getElementById("mPrice").innerHTML = `${s.price} <del>${s.oldPrice}</del>`;
+      document.getElementById("mDesc").textContent = s.desc;
+      document.getElementById("mColor").textContent = s.color;
+      document.getElementById("mMaterial").textContent = s.material;
+      document.getElementById("mSole").textContent = s.sole;
+      document.getElementById("mStock").textContent = s.stock;
+      document.getElementById("copyStatus").textContent = "";
+
+      document.getElementById("mSizes").innerHTML = s.sizes.map(sz => `
+        <button type="button" class="size-btn ${sz === selectedSize ? "active" : ""}" onclick="pickSize('${sz}', this)">${sz}</button>
+      `).join("");
+
+      updateWaLink();
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function pickSize(sz, btn) {
+      selectedSize = sz;
+      document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      updateWaLink();
+    }
+
+    function updateWaLink() {
+      if (!activeShoe) return;
+      const text = `আসসালামু আলাইকুম, আমি "${activeShoe.name}" (${activeShoe.price}), সাইজ: ${selectedSize} অর্ডার করতে চাই। ছবির লিংক: ${activeShoe.img}`;
+      document.getElementById("mWa").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+    function closeOnBackdrop(e) { if (e.target.id === "modalBackdrop") closeModal(); }
+    async function copyImg() {
+      if (!activeShoe) return;
+      try {
+        await navigator.clipboard.writeText(activeShoe.img);
+        document.getElementById("copyStatus").textContent = "ছবির লিংক কপি হয়েছে—WhatsApp-এ পেস্ট করে পাঠাতে পারেন।";
+      } catch {
+        document.getElementById("copyStatus").textContent = activeShoe.img;
+      }
+    }
+
+    const initialCat = new URLSearchParams(window.location.search).get("cat") || "all";
+    setCategory(initialCat, false);
+  </script>
+</body>
+</html>
