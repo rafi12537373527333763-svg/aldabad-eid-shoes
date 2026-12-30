@@ -3,86 +3,313 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ঈদ ফুটওয়্যার কালেকশন | হোম</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <title>ALDABADSHOES | ঈদ কালেকশন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --primary: #111827;
-      --accent: #ea580c;
-      --wa: #25d366;
-      --text: #1f2937;
-      --muted: #64748b;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #ea580c;
+      --brand-dark: #c2410c;
+      --whatsapp: #22c55e;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif;
+      font-family: "Hind Siliguri", sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 82px;
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 88px;
     }
-    header { background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 40; }
-    .nav {
-      max-width: 1120px; margin: auto; padding: 14px 20px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-    }
-    .brand { font-weight: 800; color: var(--primary); text-decoration: none; font-size: 18px; }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px; }
-    .nav-links a.active, .nav-links a:hover { color: var(--accent); }
 
-    .hero { background: linear-gradient(135deg, #111827, #334155); color: #fff; padding: 56px 20px; }
-    .hero-inner { max-width: 1120px; margin: auto; display: grid; gap: 14px; }
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink);
+      letter-spacing: 0.2px;
+    }
+
+    .logo span {
+      color: var(--brand);
+    }
+
+    .logo small {
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--brand);
+    }
+
+    /* Hero with uploaded Eid banner image */
+    .hero {
+      margin-top: 14px;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      color: #ffffff;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(95deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.62) 55%, rgba(15, 23, 42, 0.35) 100%),
+        url("hero-eid.jpg") center 22% / cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      padding: 36px 28px;
+    }
+
     .badge {
-      display: inline-block; width: fit-content; background: var(--accent); color: #fff;
-      padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      display: inline-block;
+      background: var(--brand);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
-    .hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.25; }
-    .hero p { max-width: 650px; color: #e2e8f0; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-    .btn-primary { background: var(--accent); color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; }
-    .btn-light { background: #fff; color: var(--primary); text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; }
 
-    .container { max-width: 1120px; margin: auto; padding: 44px 20px; }
-    .sec-head { margin-bottom: 22px; }
-    .sec-head h2 { font-size: 26px; color: var(--primary); }
-    .sec-head p { color: var(--muted); }
-
-    .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .cat-card {
-      background: var(--card); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;
-      display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease;
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.18;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
-    .cat-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .cat-card img { width: 100%; height: 165px; object-fit: cover; background: #e2e8f0; }
-    .cat-body { padding: 16px; display: grid; gap: 6px; }
-    .cat-body h3 { color: var(--primary); font-size: 19px; }
-    .cat-body p { color: var(--muted); font-size: 14px; }
-    .cat-cta { color: var(--accent); font-weight: 700; font-size: 14px; margin-top: 6px; }
 
-    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 24px 20px; font-size: 14px; }
+    .hero p {
+      font-size: 1.08rem;
+      color: #f1f5f9;
+      margin-bottom: 22px;
+    }
 
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .btn-light:hover {
+      background: #f1f5f9;
+    }
+
+    /* Categories */
+    .section {
+      padding: 40px 0 12px;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: 1.85rem;
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-thumb {
+      height: 170px;
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.68)),
+        url("hero-eid.jpg") center 88% / cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+    }
+
+    .card-tag {
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Persistent Bottom Bar */
     .bottom-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #cbd5e1;
-      padding: 10px 16px; display: flex; gap: 10px; justify-content: center; z-index: 60;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
     }
-    .bottom-bar a {
-      flex: 1; max-width: 280px; text-align: center; text-decoration: none; padding: 11px 14px;
-      border-radius: 10px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+
+    .bottom-bar-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    .call-btn { background: var(--primary); color: #fff; }
-    .wa-btn { background: var(--wa); color: #052e16; }
+
+    .bar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.02rem;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: #ffffff;
+    }
+
+    .bar-call {
+      background: #0f172a;
+    }
+
+    .bar-wa {
+      background: var(--whatsapp);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 360px;
+        background-position: 72% 20%;
+      }
+
+      .hero-content {
+        padding: 26px 20px;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="nav">
-      <a class="brand" href="index.html">ALDABAD<span>SHOES</span> ঈদ কালেকশন</a>
-      <nav class="nav-links">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">ALDABAD<span>SHOES</span> <small>ঈদ কালেকশন</small></a>
+      <nav>
         <a class="active" href="index.html">হোম</a>
         <a href="products.html">জুতা</a>
         <a href="services.html">সেবা</a>
@@ -91,70 +318,66 @@
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <span class="badge">ঈদ স্পেশাল কালেকশন</span>
-      <h1>পছন্দের জুতার ক্যাটাগরিতে ক্লিক করুন, সব ডিজাইন দেখুন</h1>
-      <p>নিচের লিস্ট থেকে যেকোনো ক্যাটাগরি বেছে নিন—ওই ধরনের সব জুতা, দাম ও সাইজ ডিটেইলস একসাথে খুলে যাবে।</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="#categories">ক্যাটাগরি লিস্ট</a>
-        <a class="btn-light" href="products.html">সব জুতা দেখুন</a>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="badge">ঈদ স্পেশাল কালেকশন</span>
+        <h1>পছন্দের জুতার ক্যাটাগরিতে ক্লিক করুন, সব ডিজাইন দেখুন</h1>
+        <p>নিচের লিস্ট থেকে যেকোনো ক্যাটাগরি বেছে নিন—ওই ধরনের সব জুতা, দাম ও সাইজ ডিটেইলস একসাথে খুলে যাবে।</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#categories">ক্যাটাগরি লিস্ট</a>
+          <a class="btn btn-light" href="products.html">সব জুতা দেখুন</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <main id="categories" class="container">
-    <div class="sec-head">
-      <h2>জুতার ক্যাটাগরি</h2>
-      <p>যেকোনো কার্ডে চাপলে ওই ক্যাটাগরির সব পণ্য শো করবে।</p>
-    </div>
+    <section class="section" id="categories">
+      <div class="section-head">
+        <h2>জুতার ক্যাটাগরি</h2>
+        <p>যেকোনো কার্ডে চাপলে ওই ক্যাটাগরির সব পণ্য শো করবে।</p>
+      </div>
 
-    <div class="cat-grid">
-      <a class="cat-card" href="products.html?cat=loafers">
-        <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80" alt="লোফার" />
-        <div class="cat-body">
-          <h3>লোফার (Loafers)</h3>
-          <p>পাঞ্জাবি ও ঈদের সাজের জন্য প্রিমিয়াম লোফার কালেকশন।</p>
-          <span class="cat-cta">সব লোফার দেখুন &rarr;</span>
-        </div>
-      </a>
+      <div class="grid">
+        <a class="card" href="products.html?cat=sandal">
+          <div class="card-thumb"><span class="card-tag">ঈদ ট্রেন্ড</span></div>
+          <div class="card-body">
+            <h3>লেদার স্যান্ডেল ও স্লিপার</h3>
+            <p>পাঞ্জাবির সাথে মানানসই আরামদায়ক ডিজাইন।</p>
+          </div>
+        </a>
 
-      <a class="cat-card" href="products.html?cat=sneakers">
-        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="স্নিকার্স" />
-        <div class="cat-body">
-          <h3>স্নিকার্স (Sneakers)</h3>
-          <p>আরামদায়ক ক্যাজুয়াল ও স্টাইলিশ ঈদ স্নিকার্স।</p>
-          <span class="cat-cta">সব স্নিকার্স দেখুন &rarr;</span>
-        </div>
-      </a>
+        <a class="card" href="products.html?cat=loafer">
+          <div class="card-thumb"><span class="card-tag">বেস্টসেলার</span></div>
+          <div class="card-body">
+            <h3>লোফার</h3>
+            <p>ক্যাজুয়াল ও দাওয়াতের জন্য স্মার্ট কালেকশন।</p>
+          </div>
+        </a>
 
-      <a class="cat-card" href="products.html?cat=formal">
-        <img src="https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80" alt="ফর্মাল শু" />
-        <div class="cat-body">
-          <h3>ফর্মাল শু (Formal)</h3>
-          <p>ঈদের দাওয়াত ও অফিসের জন্য ক্লাসিক লেদার শু।</p>
-          <span class="cat-cta">সব ফর্মাল শু দেখুন &rarr;</span>
-        </div>
-      </a>
+        <a class="card" href="products.html?cat=sneaker">
+          <div class="card-thumb"><span class="card-tag">নতুন</span></div>
+          <div class="card-body">
+            <h3>স্নিকার্স</h3>
+            <p>দৈনন্দিন ব্যবহারের হালকা ও স্টাইলিশ জুতা।</p>
+          </div>
+        </a>
 
-      <a class="cat-card" href="products.html?cat=sandals">
-        <img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=800&q=80" alt="স্যান্ডেল" />
-        <div class="cat-body">
-          <h3>স্যান্ডেল ও স্লিপার</h3>
-          <p>হালকা ও টেকসই ঈদ স্যান্ডেল এবং স্লিপার।</p>
-          <span class="cat-cta">সব স্যান্ডেল দেখুন &rarr;</span>
-        </div>
-      </a>
-    </div>
+        <a class="card" href="products.html?cat=formal">
+          <div class="card-thumb"><span class="card-tag">প্রিমিয়াম</span></div>
+          <div class="card-body">
+            <h3>ফর্মাল জুতা</h3>
+            <p>অফিস ও বিশেষ অনুষ্ঠানের ক্লাসিক লুক।</p>
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <footer>&copy; RAFSHOES ঈদ ফুটওয়্যার কালেকশন, চট্টগ্রাম।</footer>
-
   <div class="bottom-bar">
-    <a class="call-btn" href="tel:+8801804443585"><i class="fa-solid fa-phone"></i> কল করুন</a>
-    <a class="wa-btn" href="https://wa.me/8801804443585?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%88%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%9C%E0%A7%81%E0%A6%A4%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A6%B6%E0%A6%A8%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">
-      <i class="fa-brands fa-whatsapp"></i> WhatsApp
-    </a>
+    <div class="bottom-bar-inner">
+      <a class="bar-btn bar-call" href="tel:+8801804443585">📞 কল করুন</a>
+      <a class="bar-btn bar-wa" href="https://wa.me/8801804443585" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
   </div>
 </body>
 </html>
