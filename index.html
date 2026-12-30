@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ঈদ ফুটওয়্যার কালেকশন | হোম</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #111827;
+      --accent: #ea580c;
+      --wa: #25d366;
+      --text: #1f2937;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 82px;
+    }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 40; }
+    .nav {
+      max-width: 1120px; margin: auto; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 800; color: var(--primary); text-decoration: none; font-size: 18px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent); }
+
+    .hero { background: linear-gradient(135deg, #111827, #334155); color: #fff; padding: 56px 20px; }
+    .hero-inner { max-width: 1120px; margin: auto; display: grid; gap: 14px; }
+    .badge {
+      display: inline-block; width: fit-content; background: var(--accent); color: #fff;
+      padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.25; }
+    .hero p { max-width: 650px; color: #e2e8f0; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .btn-primary { background: var(--accent); color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; }
+    .btn-light { background: #fff; color: var(--primary); text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; }
+
+    .container { max-width: 1120px; margin: auto; padding: 44px 20px; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-head h2 { font-size: 26px; color: var(--primary); }
+    .sec-head p { color: var(--muted); }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .cat-card {
+      background: var(--card); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;
+      display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .cat-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .cat-card img { width: 100%; height: 165px; object-fit: cover; background: #e2e8f0; }
+    .cat-body { padding: 16px; display: grid; gap: 6px; }
+    .cat-body h3 { color: var(--primary); font-size: 19px; }
+    .cat-body p { color: var(--muted); font-size: 14px; }
+    .cat-cta { color: var(--accent); font-weight: 700; font-size: 14px; margin-top: 6px; }
+
+    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 24px 20px; font-size: 14px; }
+
+    .bottom-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #cbd5e1;
+      padding: 10px 16px; display: flex; gap: 10px; justify-content: center; z-index: 60;
+    }
+    .bottom-bar a {
+      flex: 1; max-width: 280px; text-align: center; text-decoration: none; padding: 11px 14px;
+      border-radius: 10px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .call-btn { background: var(--primary); color: #fff; }
+    .wa-btn { background: var(--wa); color: #052e16; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">RAF<span>SHOES</span> ঈদ কালেকশন</a>
+      <nav class="nav-links">
+        <a class="active" href="index.html">হোম</a>
+        <a href="products.html">জুতা</a>
+        <a href="services.html">সেবা</a>
+        <a href="contact.html">যোগাযোগ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">ঈদ স্পেশাল কালেকশন</span>
+      <h1>পছন্দের জুতার ক্যাটাগরিতে ক্লিক করুন, সব ডিজাইন দেখুন</h1>
+      <p>নিচের লিস্ট থেকে যেকোনো ক্যাটাগরি বেছে নিন—ওই ধরনের সব জুতা, দাম ও সাইজ ডিটেইলস একসাথে খুলে যাবে।</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#categories">ক্যাটাগরি লিস্ট</a>
+        <a class="btn-light" href="products.html">সব জুতা দেখুন</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="categories" class="container">
+    <div class="sec-head">
+      <h2>জুতার ক্যাটাগরি</h2>
+      <p>যেকোনো কার্ডে চাপলে ওই ক্যাটাগরির সব পণ্য শো করবে।</p>
+    </div>
+
+    <div class="cat-grid">
+      <a class="cat-card" href="products.html?cat=loafers">
+        <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80" alt="লোফার" />
+        <div class="cat-body">
+          <h3>লোফার (Loafers)</h3>
+          <p>পাঞ্জাবি ও ঈদের সাজের জন্য প্রিমিয়াম লোফার কালেকশন।</p>
+          <span class="cat-cta">সব লোফার দেখুন &rarr;</span>
+        </div>
+      </a>
+
+      <a class="cat-card" href="products.html?cat=sneakers">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="স্নিকার্স" />
+        <div class="cat-body">
+          <h3>স্নিকার্স (Sneakers)</h3>
+          <p>আরামদায়ক ক্যাজুয়াল ও স্টাইলিশ ঈদ স্নিকার্স।</p>
+          <span class="cat-cta">সব স্নিকার্স দেখুন &rarr;</span>
+        </div>
+      </a>
+
+      <a class="cat-card" href="products.html?cat=formal">
+        <img src="https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80" alt="ফর্মাল শু" />
+        <div class="cat-body">
+          <h3>ফর্মাল শু (Formal)</h3>
+          <p>ঈদের দাওয়াত ও অফিসের জন্য ক্লাসিক লেদার শু।</p>
+          <span class="cat-cta">সব ফর্মাল শু দেখুন &rarr;</span>
+        </div>
+      </a>
+
+      <a class="cat-card" href="products.html?cat=sandals">
+        <img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=800&q=80" alt="স্যান্ডেল" />
+        <div class="cat-body">
+          <h3>স্যান্ডেল ও স্লিপার</h3>
+          <p>হালকা ও টেকসই ঈদ স্যান্ডেল এবং স্লিপার।</p>
+          <span class="cat-cta">সব স্যান্ডেল দেখুন &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>&copy; RAFSHOES ঈদ ফুটওয়্যার কালেকশন, চট্টগ্রাম।</footer>
+
+  <div class="bottom-bar">
+    <a class="call-btn" href="tel:+8801804443585"><i class="fa-solid fa-phone"></i> কল করুন</a>
+    <a class="wa-btn" href="https://wa.me/8801804443585?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%88%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%9C%E0%A7%81%E0%A6%A4%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%95%E0%A6%B6%E0%A6%A8%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+</body>
+</html>
